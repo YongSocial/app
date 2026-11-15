@@ -193,12 +193,16 @@ aside h4{font-family:var(--font-head);font-size:14px;text-transform:uppercase;le
 .totop.show{display:block}
 
 /* Bottom tab bar */
-body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:space-around;background:rgba(23,26,33,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
-.tab{flex:1;max-width:130px;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:var(--muted);font-family:inherit;font-size:11px;font-weight:600;padding:6px 2px;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto}
+.tb-pill{flex:1;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(23,26,33,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;color:var(--muted);font-family:inherit;font-size:11px;font-weight:600;padding:7px 4px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s,background .2s}
+.tb-search{flex:none;width:58px;height:58px;padding:0;border-radius:50%;background:rgba(23,26,33,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35);justify-content:center}
+.tb-search i{font-size:26px}
 .tab i{font-size:24px;line-height:1}
 .tab .ph-fill{display:none}
-.tab.active{color:var(--brand)}
+.tab.active{color:var(--brand);background:var(--surface-2)}
+.tb-search.active{border-color:var(--brand)}
 .tab.active .ph{display:none}
 .tab.active .ph-fill{display:inline-block}
 .tab:active{background:var(--surface-2)}
@@ -356,8 +360,6 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .dv-gl summary::after{content:"+";font-size:20px;color:var(--muted);font-weight:400}
 .dv-gl[open] summary::after{content:"\2212"}
 .dv-gl p{margin:0;padding:0 16px 14px;color:var(--muted);font-size:14px;line-height:1.55}
-.ev-filters{position:sticky;top:calc(var(--hdr,60px) - 1px);z-index:30;display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;padding:12px 0;background:var(--bg);border-bottom:1px solid var(--line)}
-.ev-box{margin-top:6px;min-height:200px}
 .tvhost{display:flex;align-items:flex-start}
 .tvcol{flex:1;min-width:0;position:relative}
 .tvhit{position:absolute;top:0;left:0;right:0;z-index:2;cursor:pointer;-webkit-tap-highlight-color:rgba(33,150,243,.15)}
@@ -830,7 +832,7 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
   <div class="hm-tabs" id="hmTabs"><div class="hm-tabs-in" id="hmTabsIn" role="tablist" aria-label="Home sections">
     <button class="hm-tab on" type="button" role="tab" aria-selected="true" data-hm="today">Today in Crypto</button>
     <button class="hm-tab" type="button" role="tab" aria-selected="false" data-hm="news">News</button>
-    <button class="hm-tab" type="button" role="tab" aria-selected="false" data-hm="research">YSFResearch</button>
+    <button class="hm-tab" type="button" role="tab" aria-selected="false" data-hm="research">Campaigns</button>
   </div></div>
 
   <!-- TODAY IN CRYPTO -->
@@ -1006,26 +1008,6 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
   </div></div>
 </section>
 
-<section class="discover" id="eventsView" hidden aria-label="Events">
-  <div class="wrap dv-wrap">
-    <header class="dv-head">
-      <h1>Events</h1>
-      <p>The economic calendar. Rate decisions, inflation and jobs reports often move crypto and stocks. Times are in your local time zone.</p>
-    </header>
-    <div class="ev-filters">
-      <div class="seg" role="tablist" aria-label="Impact">
-        <button type="button" role="tab" class="on" aria-selected="true" data-evimp="all">All events</button>
-        <button type="button" role="tab" aria-selected="false" data-evimp="high">High impact</button>
-      </div>
-      <div class="seg" role="tablist" aria-label="Region">
-        <button type="button" role="tab" class="on" aria-selected="true" data-evreg="world">Worldwide</button>
-        <button type="button" role="tab" aria-selected="false" data-evreg="us">US only</button>
-      </div>
-    </div>
-    <div id="evBox" class="ev-box"></div>
-  </div>
-</section>
-
 <section class="chartpage" id="chartView" hidden aria-label="Live chart">
   <div class="wrap cp-wrap">
     <div class="cp-bar">
@@ -1061,10 +1043,10 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
   </article>
 </section>
 
-<section class="discover" id="accountView" hidden aria-label="Profile">
+<section class="discover" id="accountView" hidden aria-label="Menu">
   <div class="wrap dv-wrap">
     <header class="dv-head">
-      <h1>Profile</h1>
+      <h1>Menu</h1>
       <p>Your settings and helpful links.</p>
     </header>
 
@@ -1174,11 +1156,12 @@ input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-sel
 </section>
 
 <nav class="tabbar" id="tabbar" aria-label="Main">
-  <button class="tab active" type="button" data-tab="home"><i class="ph ph-house" aria-hidden="true"></i><i class="ph-fill ph-house" aria-hidden="true"></i><span>Home</span></button>
-  <button class="tab" type="button" data-tab="prices"><i class="ph ph-chart-line-up" aria-hidden="true"></i><i class="ph-fill ph-chart-line-up" aria-hidden="true"></i><span>Prices</span></button>
-  <button class="tab" type="button" data-tab="discover"><i class="ph ph-compass" aria-hidden="true"></i><i class="ph-fill ph-compass" aria-hidden="true"></i><span>Discover</span></button>
-  <button class="tab" type="button" data-tab="events"><i class="ph ph-calendar-blank" aria-hidden="true"></i><i class="ph-fill ph-calendar-blank" aria-hidden="true"></i><span>Events</span></button>
-  <button class="tab" type="button" data-tab="account"><i class="ph ph-user" aria-hidden="true"></i><i class="ph-fill ph-user" aria-hidden="true"></i><span>Account</span></button>
+  <div class="tb-pill">
+    <button class="tab active" type="button" data-tab="home"><i class="ph ph-house" aria-hidden="true"></i><i class="ph-fill ph-house" aria-hidden="true"></i><span>Home</span></button>
+    <button class="tab" type="button" data-tab="prices"><i class="ph ph-chart-line-up" aria-hidden="true"></i><i class="ph-fill ph-chart-line-up" aria-hidden="true"></i><span>Prices</span></button>
+    <button class="tab" type="button" data-tab="account"><i class="ph ph-squares-four" aria-hidden="true"></i><i class="ph-fill ph-squares-four" aria-hidden="true"></i><span>Menu</span></button>
+  </div>
+  <button class="tab tb-search" type="button" data-tab="discover" aria-label="Search and discover"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><i class="ph-fill ph-magnifying-glass" aria-hidden="true"></i></button>
 </nav>
 
 <button class="totop" id="totop" aria-label="Back to top">&uarr;</button>
@@ -1885,7 +1868,6 @@ var prices = { tab: "crypto", q: "", sq: "", cq: "", tv: {}, cur: [], curK: {}, 
 var pricesView = document.getElementById("pricesView");
 var homeView = document.getElementById("top");
 var discoverView = document.getElementById("discoverView");
-var eventsView = document.getElementById("eventsView");
 var accountView = document.getElementById("accountView");
 var brokerView = document.getElementById("brokerView");
 var pList = document.getElementById("pList");
@@ -2068,7 +2050,7 @@ function openChart(sym, name, fromUrl){
   name = name || symName(sym);
   if (chartView.hidden){ chartState.y = window.scrollY; chartState.from = currentView(); }
   chartState.sym = sym;
-  pricesView.hidden = true; homeView.hidden = true; discoverView.hidden = true; eventsView.hidden = true; accountView.hidden = true; tradeView.hidden = true; brokerView.hidden = true; chartView.hidden = false;
+  pricesView.hidden = true; homeView.hidden = true; discoverView.hidden = true; accountView.hidden = true; tradeView.hidden = true; brokerView.hidden = true; chartView.hidden = false;
   syncLive();
   tickSync();
   document.getElementById("cpName").textContent = name;
@@ -2899,18 +2881,17 @@ dvInitStart();
 /* ---- Discover: launcher (search, highlights, recently visited, featured, ad) ---- */
 var DX_ITEMS = [
   { id: "prices",   name: "Prices",        ico: "ph-chart-line-up",    bg: "#2563eb", go: "tab:prices" },
-  { id: "events",   name: "Events",        ico: "ph-calendar-blank",   bg: "#7c3aed", go: "tab:events" },
   { id: "news",     name: "News",          ico: "ph-newspaper",        bg: "#0ea5e9", go: "home:news" },
-  { id: "research", name: "YSFResearch",   ico: "ph-magnifying-glass", bg: "#f59e0b", go: "home:research" },
+  { id: "research", name: "Campaigns",     ico: "ph-magnifying-glass", bg: "#f59e0b", go: "home:research" },
   { id: "today",    name: "Today",         ico: "ph-currency-btc",     bg: "#f97316", go: "home:today" },
-  { id: "account",  name: "Account",       ico: "ph-user",            bg: "#64748b", go: "tab:account" },
+  { id: "account",  name: "Menu",          ico: "ph-squares-four",            bg: "#64748b", go: "tab:account" },
   { id: "blog",     name: "Blog",          ico: "ph-globe",            bg: "#16a34a", go: "url:https://www.yongsocial.com" },
   { id: "x",        name: "X",             ico: "ph-x-logo",           bg: "#111827", go: "url:https://x.com/YSFNews" },
   { id: "telegram", name: "Telegram",      ico: "ph-telegram-logo",    bg: "#229ed9", go: "url:https://t.me/Yongsocialfinance" }
 ];
 var DX_BANNERS = [
   { t: "Live crypto prices",       d: "Track the market in real time",        ico: "ph-chart-line-up",    bg: "linear-gradient(135deg,#1e3a8a,#2563eb 55%,#38bdf8)", go: "tab:prices" },
-  { t: "YSFResearch",              d: "Research bounties and discoveries",    ico: "ph-magnifying-glass", bg: "linear-gradient(135deg,#78350f,#d97706 55%,#fbbf24)", go: "home:research" },
+  { t: "Campaigns",                d: "Research bounties and discoveries",    ico: "ph-magnifying-glass", bg: "linear-gradient(135deg,#78350f,#d97706 55%,#fbbf24)", go: "home:research" },
   { t: "Today in Crypto",          d: "Market mood, movers and headlines",    ico: "ph-currency-btc",     bg: "linear-gradient(135deg,#4c1d95,#7c3aed 55%,#c084fc)", go: "home:today" }
 ];
 var dx = { rec: [], recAll: false, featAll: false, built: false, bi: 0, bt: 0 };
@@ -3100,59 +3081,6 @@ discoverView.addEventListener("click", function(e){
   if (row) openChart(row.getAttribute("data-sym"), row.getAttribute("data-name"));
 });
 discoverView.addEventListener("error", onImgErr, true);
-
-/* ---- Events: TradingView Economic Calendar, with our own impact and region filters ---- */
-var ev = { impact: "all", region: "world", built: false };
-var EV_COUNTRIES = "ar,au,br,ca,cn,fr,de,in,id,it,jp,kr,mx,ru,sa,za,tr,gb,us,eu";
-function buildEvents(){
-  var box = document.getElementById("evBox");
-  ev.built = true;
-  box.innerHTML = "";
-  var wrap = document.createElement("div");
-  wrap.className = "tradingview-widget-container";
-  var inner = document.createElement("div");
-  inner.className = "tradingview-widget-container__widget";
-  wrap.appendChild(inner);
-  var copy = document.createElement("div");
-  copy.className = "tradingview-widget-copyright";
-  copy.innerHTML = '<a href="https://www.tradingview.com/economic-calendar/" rel="noopener nofollow" target="_blank">Economic calendar by TradingView</a>';
-  wrap.appendChild(copy);
-  var sc = document.createElement("script");
-  sc.type = "text/javascript";
-  sc.async = true;
-  sc.src = "https://s3.tradingview.com/external-embedding/embed-widget-events.js";
-  sc.onerror = function(){
-    ev.built = false;
-    box.innerHTML = '<div class="dv-err">Couldn&rsquo;t load the calendar right now.<br><button class="dv-btn" type="button" data-ev-retry>Try again</button></div>';
-  };
-  sc.innerHTML = JSON.stringify({
-    colorTheme: "dark", isTransparent: true, locale: "en", width: "100%", height: 640,
-    importanceFilter: ev.impact === "high" ? "1" : "-1,0,1",
-    countryFilter: ev.region === "us" ? "us" : EV_COUNTRIES
-  });
-  wrap.appendChild(sc);
-  box.appendChild(wrap);
-  /* Watchdog: if TradingView never draws its frame, say so instead of leaving a blank box. */
-  setTimeout(function(){
-    if (box.isConnected && box.firstChild === wrap && !wrap.querySelector("iframe")){
-      ev.built = false;
-      box.innerHTML = '<div class="dv-err">The calendar didn&rsquo;t load.<br>Check your connection or ad blocker.<br><button class="dv-btn" type="button" data-ev-retry>Try again</button></div>';
-    }
-  }, 10000);
-}
-eventsView.addEventListener("click", function(e){
-  var imp = e.target.closest("[data-evimp]"), reg = e.target.closest("[data-evreg]");
-  var btn = imp || reg;
-  if (btn){
-    if (imp) ev.impact = imp.getAttribute("data-evimp"); else ev.region = reg.getAttribute("data-evreg");
-    btn.parentNode.querySelectorAll("button").forEach(function(b){
-      var on = b === btn; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    buildEvents();
-    return;
-  }
-  if (e.target.closest("[data-ev-retry]")) buildEvents();
-});
 
 var TV_BOX = { crypto: "cryptoBox", stocks: "stocksBox", watch: "watchBox" };
 var TV_Q = { crypto: "cq", stocks: "sq", watch: "q" };
@@ -3469,7 +3397,6 @@ function showView(name){
   homeView.hidden = name !== "home";
   pricesView.hidden = name !== "prices";
   discoverView.hidden = name !== "discover";
-  eventsView.hidden = name !== "events";
   accountView.hidden = name !== "account";
   chartView.hidden = true;
   tradeView.hidden = true;
@@ -3479,7 +3406,7 @@ function showView(name){
   if (name === "home" && typeof hm !== "undefined" && hm.tab === "today") todayEnter();
 }
 function currentView(){
-  return !pricesView.hidden ? "prices" : (!discoverView.hidden ? "discover" : (!eventsView.hidden ? "events" : (!accountView.hidden ? "account" : "home")));
+  return !pricesView.hidden ? "prices" : (!discoverView.hidden ? "discover" : (!accountView.hidden ? "account" : "home"));
 }
 
 document.querySelectorAll(".ptab").forEach(function(b){
@@ -3528,7 +3455,7 @@ pList.addEventListener("error", function(e){
   im.parentNode.replaceChild(span, im);
 }, true);
 document.querySelectorAll("a.logo").forEach(function(a){
-  a.addEventListener("click", function(){ if (!pricesView.hidden || !chartView.hidden || !tradeView.hidden || !brokerView.hidden || !discoverView.hidden || !eventsView.hidden || !accountView.hidden){ showView("home"); setTab("home"); } });
+  a.addEventListener("click", function(){ if (!pricesView.hidden || !chartView.hidden || !tradeView.hidden || !brokerView.hidden || !discoverView.hidden || !accountView.hidden){ showView("home"); setTab("home"); } });
 });
 
 function setTab(name){
@@ -3566,11 +3493,6 @@ document.getElementById("tabbar").addEventListener("click", function(e){
     setTab("prices");
     window.scrollTo(0, 0);
     loadPrices(false);
-  } else if (name === "events"){
-    showView("events");
-    setTab("events");
-    window.scrollTo(0, 0);
-    if (!ev.built) buildEvents();
   } else if (name === "account"){
     showView("account");
     setTab("account");
@@ -4476,7 +4398,7 @@ homeView.addEventListener("click", function(e){
   var go = e.target.closest("[data-hm-go]");
   if (go){
     var to = go.getAttribute("data-hm-go");
-    if (to === "prices" || to === "events") document.querySelector('#tabbar [data-tab="' + to + '"]').click();
+    if (to === "prices") document.querySelector('#tabbar [data-tab="' + to + '"]').click();
     else if (to === "stocks"){
       document.querySelector('#tabbar [data-tab="prices"]').click();
       var st = document.querySelector('.ptab[data-ptab="stocks"]'); if (st) st.click();
